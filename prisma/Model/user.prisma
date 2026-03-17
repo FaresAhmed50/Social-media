@@ -1,0 +1,12 @@
+model User {
+  userId    String   @id @default(uuid()) @map("user_id") @db.Uuid
+  name      String
+  email     String   @unique
+  DOB       String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  profile   Profile?
+  posts     Post[]
+
+  @@map("users")
+}
